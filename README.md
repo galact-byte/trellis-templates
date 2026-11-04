@@ -9,12 +9,33 @@
 在新游戏的项目目录中使用直接目录源：
 
 ```bash
-trellis init --registry gh:galact-byte/trellis-templates/specs/game-testing#main --pi -u galact
+GIGET_AUTH="$(gh auth token)" trellis init --registry gh:galact-byte/trellis-templates/specs/game-testing#main --pi -u galact
 ```
 
-**验证状态：上述远程命令正在由维护者实测，尚未标记为通过。** 私有仓库访问需要为该次子进程提供 `GIGET_AUTH`：仅在内存中复用已有 `gh` 登录令牌，不把令牌填入命令文本、配置或文件，不开启命令追踪或输出环境变量。`gh` 已登录并不意味着下载器会自动采用其认证。没有有效权限时，请先由仓库管理员确认访问资格，不降低安全控制。
+Windows PowerShell 可仅为本次调用提供已有认证，用完恢复原环境：
 
-仓库还提供标准 [index.json](index.json)，便于以后增加模板。在上述版本中，私有索引探测存在认证边界，不能把根 registry 配合 `--template` 视作已验证可用；当前优先验证直接目录方式。
+```powershell
+$previous = $env:GIGET_AUTH
+try {
+    $env:GIGET_AUTH = gh auth token
+    if ($LASTEXITCODE -ne 0 -or -not $env:GIGET_AUTH) { throw 'GitHub 认证不可用' }
+    trellis init --registry gh:galact-byte/trellis-templates/specs/game-testing#main --pi -u galact
+} finally {
+    $env:GIGET_AUTH = $previous
+}
+```
+
+不要把令牌填入命令文本、配置或文件，不开启命令追踪或输出环境变量。`gh` 已登录并不意味着下载器会自动采用其认证。没有有效权限时，请先由仓库管理员确认访问资格，不降低安全控制。
+
+**验证状态：模板内容已通过真实 Trellis 0.6.17 CLI 的本地 Git 源安装检查；远程库已确认私有并推送，远程 init 仍受测试机网络限制，尚未通过。** 本地检查确认 7 个 spec 文件与源内容一致、没有默认前后端层且可识别 `testing` 层。这不代表上述远程命令或任何游戏已测试通过。
+
+仓库还提供标准 [index.json](index.json)，便于以后增加模板。已有可用 SSH Git 认证的环境也可使用原生 Git 后端选择模板：
+
+```bash
+trellis init --registry git@github.com:galact-byte/trellis-templates#main --template game-testing --pi -u galact
+```
+
+Trellis 0.6.17 的私有 HTTP 索引探测不会自动携带下载令牌，因此不推荐把根 `gh:` 源与 `--template` 组合使用。直接目录方式不依赖私有索引读取；Git 后端仍需本机 Git 认证与网络正常。
 
 ## 确认安装结果
 

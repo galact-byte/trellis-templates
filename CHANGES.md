@@ -26,7 +26,10 @@
 - `python -m json.tool index.json`：JSON 语法检查通过。
 - `python -` 内联静态校验：11 个允许文件、9 个 Markdown 本地链接全部通过；索引版本/类型/目标目录、路径不越界、UTF-8、文件末尾换行和无尾随空格检查通过。
 - 模板污染与凭据模式扫描通过：spec 中无本机绝对路径、旧游戏标识、无关开发层、待填正文或令牌模式。该扫描不替代远程拉取与实际游戏验证。
+- 真实 `trellis init --pi --yes --no-monorepo --registry git@github.com:galact-byte/trellis-templates#main --template game-testing`：采用仅对子进程生效的本地 Git 源映射，7 个 spec 文件内容完全一致；未生成 frontend/backend；`get_context.py --mode packages` 识别 `testing`；安装目录未包含现有登录令牌。此为本地源检查，不冒充远程认证成功。
+- 远程已创建为私有仓库，API 回读 `private=true`、默认分支 `main`；初始提交 `aa227a7` 推送后已通过 `git ls-remote` 回读。
 
 ### 已知限制与后续
-- 远程仓库创建、推送、私有拉取认证、真实 init 和安装后内容一致性尚未验证；README 中命令仍为待实测示例。
+- 远程 init 尚未通过：测试机 GitHub DNS 查询返回回环地址，路由器 DNS 查询超时；已有 Git 配置的 TLS backend 与当前 Git 不兼容。实际远程 init 的 CLI 虽退出 0，日志包含 clone 失败，未安装模板，不能按成功报告。未修改系统 DNS、全局 Git、SSH 或安全设置。
+- README 区分已通过的本地安装检查与待完成的远程拉取，并提供仅当次调用使用现有 gh 认证的方式；完整远程接入仍需网络与 Git 访问恢复后复验。
 - 本次不代表任何游戏已经完成测试，不包含游戏问题修复。

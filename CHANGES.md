@@ -21,6 +21,7 @@
 | 新增 | `specs/game-testing/testing/tooling-and-environment.md` | 工具能力与操作边界 |
 | 新增 | `specs/game-testing/testing/specialized-checks.md` | 本地化、性能、显示与兼容专项 |
 | 新增 | `CHANGES.md` | 变更及真实验证状态 |
+| 新增 | `scripts/Test-Template.ps1` | 独立空目录验证、可选代理、现有认证与失败检查 |
 
 ### 验证
 - `python -m json.tool index.json`：JSON 语法检查通过。
@@ -28,8 +29,13 @@
 - 模板污染与凭据模式扫描通过：spec 中无本机绝对路径、旧游戏标识、无关开发层、待填正文或令牌模式。该扫描不替代远程拉取与实际游戏验证。
 - 真实 `trellis init --pi --yes --no-monorepo --registry git@github.com:galact-byte/trellis-templates#main --template game-testing`：采用仅对子进程生效的本地 Git 源映射，7 个 spec 文件内容完全一致；未生成 frontend/backend；`get_context.py --mode packages` 识别 `testing`；安装目录未包含现有登录令牌。此为本地源检查，不冒充远程认证成功。
 - 远程已创建为私有仓库，API 回读 `private=true`、默认分支 `main`；初始提交 `aa227a7` 推送后已通过 `git ls-remote` 回读。
+- 网络恢复后，用户在独立空目录用 PowerShell 参数数组及现有 gh 认证完成真实远程 `init`。助手随后逐字节核验全部 7 个 spec 文件，与已发布模板完全一致；不存在 frontend/backend；`get_context.py --mode packages` 仅识别 testing 层；扫描安装目录 107 个文件，未包含当前登录令牌。
+- README 简化为用途、单条脚本命令、接入与更新、验收限制；完整 PowerShell 流程移至 `scripts/Test-Template.ps1`，每次自动新建空目录，不在现有游戏项目初始化。
+- PowerShell 7 本地可控测试通过 20 个场景：启用/不启用代理各覆盖成功、认证失败、CLI 非零退出/异常、无规范、默认规范回落、缺文件、文件名错误、空文件及多余文件；验证参数传递、空目录隔离、原目录和四项环境变量恢复。修正原本不存在的变量应删除而不是恢复为空字符串的边界。
+- 新脚本使用此前已通过真实远程验证的源和参数；上述 20 个场景使用本地可控命令，未将其算作新增的真实网络成功次数。
 
 ### 已知限制与后续
-- 远程 init 尚未通过：测试机 GitHub DNS 查询返回回环地址，路由器 DNS 查询超时；已有 Git 配置的 TLS backend 与当前 Git 不兼容。实际远程 init 的 CLI 虽退出 0，日志包含 clone 失败，未安装模板，不能按成功报告。未修改系统 DNS、全局 Git、SSH 或安全设置。
-- README 区分已通过的本地安装检查与待完成的远程拉取，并提供仅当次调用使用现有 gh 认证的方式；完整远程接入仍需网络与 Git 访问恢复后复验。
+- 线路仍可能波动：实际追踪曾观察到 API 认证跳转成功、codeload HEAD 返回 200，但 codeload GET 在 TLS 阶段 ECONNRESET；网络恢复后同一直接目录源命令安装成功，不能把之前失败认定为模板或 Token 错误。未修改系统 DNS、全局 Git、SSH 或安全设置。
+- Trellis 下载失败时可能退出 0 并回落到默认规范，必须检查实际文件，不能只凭退出码宣称成功。默认前后端规范由安装包本地生成，不能用其初始化速度证明远程链路健康。
+- SSH Git 方式仍是未在本机通过远程验证的备选，不将 HTTPS 下载成功等同于 SSH 认证成功。
 - 本次不代表任何游戏已经完成测试，不包含游戏问题修复。

@@ -1,0 +1,17 @@
+# 本地助手配置与运行记录
+CLAUDE.md
+GEMINI.md
+AGENTS.md
+.omc/
+.trellis/.runtime/
+.trellis/.developer
+.trellis/.backup-*
+
+# 本地凭据与缓存
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.cache/
+.tmp/

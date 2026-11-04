@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "templates": [
+    {
+      "id": "game-testing",
+      "type": "spec",
+      "name": "通用游戏测试",
+      "description": "面向游戏功能、流程、输入、画面、文本、运行异常与回归的测试规范，包含证据、存档安全及按需专项检查。",
+      "path": "specs/game-testing",
+      "tags": ["game", "testing"]
+    }
+  ]
+}

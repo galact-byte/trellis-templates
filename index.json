@@ -8,6 +8,20 @@
       "description": "面向游戏功能、流程、输入、画面、文本、运行异常与回归的测试规范，包含证据、存档安全及按需专项检查。",
       "path": "specs/game-testing",
       "tags": ["game", "testing"]
-    }
+    },
+    {"id":"python-cli","type":"spec","name":"Python 命令行工具","path":"specs/python-cli"},
+    {"id":"python-gui","type":"spec","name":"Python 桌面应用","path":"specs/python-gui"},
+    {"id":"typescript-node","type":"spec","name":"TypeScript / Node.js","path":"specs/typescript-node"},
+    {"id":"rust-tauri","type":"spec","name":"Rust / Tauri 桌面应用","path":"specs/rust-tauri"},
+    {"id":"dotnet","type":"spec","name":"C# / .NET","path":"specs/dotnet"},
+    {"id":"game-localization","type":"spec","name":"游戏汉化工具","path":"specs/game-localization"},
+    {"id":"polyglot","type":"spec","name":"多语言协作仓库","path":"specs/polyglot"},
+    {"id":"windows-portable","type":"spec","name":"Windows 便携应用","path":"specs/windows-portable"},
+    {"id":"office-automation","type":"spec","name":"Office 文档自动化","path":"specs/office-automation"},
+    {"id":"blender-character","type":"spec","name":"Blender 角色与服装","path":"specs/blender-character"},
+    {"id":"media-transcription","type":"spec","name":"多媒体转录与字幕","path":"specs/media-transcription"},
+    {"id":"windows-automation","type":"spec","name":"Windows 批处理与自动化","path":"specs/windows-automation"},
+    {"id":"file-migration","type":"spec","name":"文件整理与迁移","path":"specs/file-migration"},
+    {"id":"tdd","type":"workflow","name":"测试驱动开发","path":"workflows/tdd/workflow.md"}
   ]
 }

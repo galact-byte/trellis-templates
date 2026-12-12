@@ -1,43 +1,49 @@
-# Trellis 规范模板
+# Trellis 模板市场
 
-一个仓库按目录收录可复用规范。目前提供[通用游戏测试](specs/game-testing/index.md)：功能、存读档、画面与文本、证据、覆盖和交接；汉化为按需专项。
+为 Trellis 项目提供可独立选择的开发规范和工作流。规范告诉助手项目要检查什么，工作流决定任务如何推进。两者可以分别使用。
 
-## 使用
+## 选择模板
 
-需要已安装 Trellis、Git、PowerShell 7，并通过 `gh` 登录有权访问本私有仓库的账号。
+| 规范 | 模板 ID |
+|---|---|
+| [Python 命令行工具](specs/python-cli/index.md) | `python-cli` |
+| [Python 桌面应用](specs/python-gui/index.md) | `python-gui` |
+| [TypeScript / Node.js](specs/typescript-node/index.md) | `typescript-node` |
+| [Rust / Tauri 桌面应用](specs/rust-tauri/index.md) | `rust-tauri` |
+| [C# / .NET](specs/dotnet/index.md) | `dotnet` |
+| [游戏汉化工具](specs/game-localization/index.md) | `game-localization` |
+| [通用游戏测试](specs/game-testing/index.md) | `game-testing` |
+| [多语言协作仓库](specs/polyglot/index.md) | `polyglot` |
+| [Windows 便携应用](specs/windows-portable/index.md) | `windows-portable` |
+| [Office 文档自动化](specs/office-automation/index.md) | `office-automation` |
+| [Blender 角色与服装](specs/blender-character/index.md) | `blender-character` |
+| [多媒体转录与字幕](specs/media-transcription/index.md) | `media-transcription` |
+| [Windows 批处理与自动化](specs/windows-automation/index.md) | `windows-automation` |
+| [文件整理与迁移](specs/file-migration/index.md) | `file-migration` |
 
-在本模板库的本地目录运行：
+使用支持 `trellis templates` 的 [Trellis CLI](https://github.com/galact-byte/Trellis)，在新项目中运行：
 
-```powershell
-pwsh -File ./scripts/Test-Template.ps1
+```bash
+trellis templates
+trellis init --pi -t market:python-cli --workflow market-tdd
 ```
 
-需要代理时：
+`--pi` 可换成所用平台。`--workflow market-tdd` 选择[测试驱动工作流](workflows/tdd/workflow.md)，省略时使用 CLI 内置流程。首次获取默认市场需要 Git 和仓库访问权限，已有缓存时可离线使用。
 
-```powershell
-pwsh -File ./scripts/Test-Template.ps1 -Proxy http://127.0.0.1:7890
+## 从本地目录使用
+
+在本仓库根目录登记一次 `trellis templates --add .`，然后切换到新项目目录运行：
+
+```bash
+trellis init --pi -t local:game-testing --workflow local-tdd
 ```
 
-脚本在 `E:\DevData` 下新建空目录，复用现有登录，拉取并检查规范；结束后恢复环境，不改当前游戏。可用 `-WorkRoot` 指定工作根、`-Developer` 指定开发者名，默认 `galact`。不指定代理则保留现有网络设置。
+本地模式直接读取登记目录。使用默认市场时，运行 `trellis templates --refresh` 刷新缓存。两种方式都不会自动更新已有项目。需要更新时，先在空目录生成新版本，再对比合并，保留项目自己的规则和记录。
 
-成功时显示验证目录；失败时保留输出和目录，供排查。确认不再需要后可清理该验证目录。完整流程见[验证脚本](scripts/Test-Template.ps1)，不要只复制其中几行。
+## 维护模板
 
-## 接入与更新
+新增规范时创建 `specs/<id>/index.md`，相关检查项使用 Markdown 文件。新增工作流时创建 `workflows/<id>/workflow.md`。将模板的 `id`、`type`、`name` 和相对路径 `path` 加入 [index.json](index.json)。同一类型的 ID 不得重复。
 
-- **新游戏**：验证通过后，在确认过的游戏目录使用同一源初始化；验证脚本只做独立检查，不会自动迁入游戏，也不要整目录复制验证产物。
-- **已有 Trellis 项目**：不重跑 `init`，不使用 `--overwrite`。先备份现有规范和将改动的配置，再比较、合并通用规范，保留任务、记录和本地游戏事实。
-- **模板更新**：不会自动同步到已有游戏。先在新空目录拉取并比较，再合并；需要回退时恢复备份。
+[游戏测试验证脚本](scripts/Test-Template.ps1) 用于单独验证旧版 CLI 的远程目录安装，需要 PowerShell 7 和已登录的 GitHub CLI。它只覆盖游戏测试模板，不是安装市场的前置步骤。
 
-供初始化使用的源地址：`gh:galact-byte/trellis-templates/specs/game-testing#main`。私有下载需要临时 `GIGET_AUTH`，脚本已处理；不要将 Token 写进文件或分享日志。
-
-## 验证与限制
-
-Trellis **0.6.17** 的真实远程安装已通过：7 份规范与源文件逐字节一致，仅有 `testing` 层，安装目录未写入登录令牌。
-
-下载失败可能退出 0 并回落默认规范。脚本会检查完整文件清单、非空内容及无 `frontend/backend`；正文一致性仍需比对。一次成功不保证网络持续稳定，也不代表游戏已完成测试。
-
-## 增加模板
-
-新增 `specs/<模板名>/` 并更新 [index.json](index.json)，不预建空模板。规范文件增减时同步维护验证脚本的清单。当前推荐直接目录源；0.6.17 的私有 HTTP 索引探测有认证限制，根源配 `--template` 不作为已验证用法。
-
-仓库只存通用规范与接入说明、脚本，不存游戏资源、存档、截图或凭据。版本记录见 [CHANGES.md](CHANGES.md)。
+测试驱动工作流基于 [Trellis](https://github.com/galact-byte/Trellis) 的原生工作流修改，添加了测试先行与回归要求，沿用 [AGPL-3.0-only](workflows/tdd/LICENSE)。

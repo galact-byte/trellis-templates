@@ -1,8 +1,35 @@
-# Trellis 模板市场
+<p align="center"><img src="assets/header.png" alt="Trellis 模板市场" width="100%"></p>
 
-为 Trellis 项目提供可独立选择的开发规范和工作流。规范告诉助手项目要检查什么，工作流决定任务如何推进。两者可以分别使用。
+<p align="center"><strong>14 套项目规范 · 1 套测试驱动工作流</strong><br>按项目选择要检查的内容，再决定是否使用测试驱动开发。</p>
+
+<p align="center"><a href="#快速开始">快速开始</a> · <a href="#选择模板">浏览规范</a> · <a href="workflows/tdd/workflow.md">TDD 工作流</a> · <a href="https://github.com/galact-byte/Trellis">Trellis CLI</a></p>
+
+## 快速开始
+
+安装 Trellis 后，在新项目根目录运行以下命令，即可使用 Python 命令行工具规范和测试驱动工作流。首次下载需要 Git 和网络，无需登录 GitHub。
+
+```bash
+trellis init --pi -t market:python-cli --workflow market-tdd
+```
+
+将 `--pi` 换成你使用的平台参数，`market:` 后面填写下表中的模板 ID。省略 `--workflow market-tdd` 时使用内置工作流。
+
+<details>
+<summary>仍在使用 @galact-byte/trellis 0.8.0？</summary>
+
+这个版本需要显式指定仓库地址：
+
+```bash
+trellis init --pi --registry gh:galact-byte/trellis-templates#main -t python-cli
+```
+
+要同时启用测试驱动工作流，在命令末尾追加 `--workflow tdd --workflow-source gh:galact-byte/trellis-templates#main`。
+
+</details>
 
 ## 选择模板
+
+### 开发语言与应用框架
 
 | 规范 | 模板 ID |
 |---|---|
@@ -11,26 +38,31 @@
 | [TypeScript / Node.js](specs/typescript-node/index.md) | `typescript-node` |
 | [Rust / Tauri 桌面应用](specs/rust-tauri/index.md) | `rust-tauri` |
 | [C# / .NET](specs/dotnet/index.md) | `dotnet` |
+| [多语言协作仓库](specs/polyglot/index.md) | `polyglot` |
+
+### 游戏与数字内容
+
+| 规范 | 模板 ID |
+|---|---|
 | [游戏汉化工具](specs/game-localization/index.md) | `game-localization` |
 | [通用游戏测试](specs/game-testing/index.md) | `game-testing` |
-| [多语言协作仓库](specs/polyglot/index.md) | `polyglot` |
-| [Windows 便携应用](specs/windows-portable/index.md) | `windows-portable` |
-| [Office 文档自动化](specs/office-automation/index.md) | `office-automation` |
 | [Blender 角色与服装](specs/blender-character/index.md) | `blender-character` |
 | [多媒体转录与字幕](specs/media-transcription/index.md) | `media-transcription` |
+
+### Windows 与办公自动化
+
+| 规范 | 模板 ID |
+|---|---|
+| [Windows 便携应用](specs/windows-portable/index.md) | `windows-portable` |
+| [Office 文档自动化](specs/office-automation/index.md) | `office-automation` |
 | [Windows 批处理与自动化](specs/windows-automation/index.md) | `windows-automation` |
 | [文件整理与迁移](specs/file-migration/index.md) | `file-migration` |
 
-使用支持 `trellis templates` 的 [Trellis CLI](https://github.com/galact-byte/Trellis)，在新项目中运行：
+## 更新模板
 
-```bash
-trellis templates
-trellis init --pi -t market:python-cli --workflow market-tdd
-```
+运行 `trellis templates` 查看可用模板，`trellis templates --refresh` 刷新本地缓存。已有缓存可离线使用。
 
-`--pi` 可换成所用平台。`--workflow market-tdd` 选择[测试驱动工作流](workflows/tdd/workflow.md)，省略时使用 CLI 内置流程。首次获取默认市场需要 Git 和仓库访问权限，已有缓存时可离线使用。
-
-## 从本地目录使用
+### 从本地目录使用
 
 在本仓库根目录登记一次 `trellis templates --add .`，然后切换到新项目目录运行：
 
@@ -38,7 +70,7 @@ trellis init --pi -t market:python-cli --workflow market-tdd
 trellis init --pi -t local:game-testing --workflow local-tdd
 ```
 
-本地模式直接读取登记目录。使用默认市场时，运行 `trellis templates --refresh` 刷新缓存。两种方式都不会自动更新已有项目。需要更新时，先在空目录生成新版本，再对比合并，保留项目自己的规则和记录。
+本地模式直接读取登记目录。更新模板不会自动修改已有项目。需要更新时，先在空目录生成新版本，再对比合并，保留项目自己的规则和记录。
 
 ## 维护模板
 
